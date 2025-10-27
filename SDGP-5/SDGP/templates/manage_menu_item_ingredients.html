@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu Item Ingredients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='manage_menu_item_ingredients.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <h1>Manage Menu Item Ingredients</h1>
+        <form action="" method="post">
+            <label for="item_id">Select Menu Item:</label>
+            <select id="item_id" name="item_id" onchange="toggleQuantityFields()">
+                {% for item in menu_items %}
+                    <option value="{{ item.item_id }}" data-category="{{ item.category_name }}">{{ item.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="ingredient_id">Select Ingredient:</label>
+            <select id="ingredient_id" name="ingredient_id" onchange="updatePlaceholder()">
+                {% for ingredient in ingredients %}
+                    <option value="{{ ingredient.ingredient_id }}" data-unit="{{ ingredient.unit }}">{{ ingredient.name }}</option>
+                {% endfor %}
+            </select>
+
+            <div id="size_specific_prices_group" style="display:none;">
+                <label for="small_quantity">Small Size Quantity:</label>
+                <input type="number" id="small_quantity" name="small_quantity" step="0.01" placeholder="Quantity in unit">
+
+                <label for="medium_quantity">Medium Size Quantity:</label>
+                <input type="number" id="medium_quantity" name="medium_quantity" step="0.01" placeholder="Quantity in unit">
+
+                <label for="large_quantity">Large Size Quantity:</label>
+                <input type="number" id="large_quantity" name="large_quantity" step="0.01" placeholder="Quantity in unit">
+            </div>
+
+            <div id="generic_price_group" style="display:none;">
+                <label for="generic_quantity">Quantity:</label>
+                <input type="number" id="generic_quantity" name="generic_quantity" step="0.01" placeholder="Quantity in unit">
+            </div>
+
+            <button type="submit">Save Mapping</button>
+        </form>
+        <a href="{{ url_for('menu_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <script>
+        function updatePlaceholder() {
+            const ingredientSelect = document.getElementById('ingredient_id');
+            const selectedOption = ingredientSelect.options[ingredientSelect.selectedIndex];
+            const unit = selectedOption.getAttribute('data-unit');
+
+            document.getElementById('small_quantity').placeholder = 'Quantity in ' + unit;
+            document.getElementById('medium_quantity').placeholder = 'Quantity in ' + unit;
+            document.getElementById('large_quantity').placeholder = 'Quantity in ' + unit;
+            document.getElementById('generic_quantity').placeholder = 'Quantity in ' + unit;
+        }
+
+        function toggleQuantityFields() {
+    const itemSelect = document.getElementById('item_id');
+    if (itemSelect && itemSelect.selectedOptions.length > 0) {
+        const selectedItem = itemSelect.selectedOptions[0];
+        const category = selectedItem.getAttribute('data-category');
+
+        const sizeSpecificFields = document.getElementById('size_specific_prices_group');
+        const genericPriceField = document.getElementById('generic_price_group');
+
+        if (category === 'Pizza') {
+            sizeSpecificFields.style.display = 'block';
+            genericPriceField.style.display = 'none';
+        } else {
+            sizeSpecificFields.style.display = 'none';
+            genericPriceField.style.display = 'block';
+        }
+
+        updatePlaceholder();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    toggleQuantityFields(); 
+});
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleQuantityFields(); 
+        });
+    </script>
+</body>
+</html>

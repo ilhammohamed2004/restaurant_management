@@ -1,0 +1,262 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Consistent font with the menu page */
+    background-color: #e7f2f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+h2, h3 {
+    color: #333;
+    font-weight: 300;
+    margin: 20px 0 10px;
+}
+
+form {
+    margin-bottom: 30px;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 80%;
+    padding: 10px 15px; /* Reduced padding for a less bulky appearance */
+    margin-bottom: 15px; /* Tighter margin to conserve space */
+    border: 1px solid #bdc3c7; /* Lighter border for a refined look */
+    border-radius: 20px; /* Subtly rounded corners for a modern feel */
+    background: #f7f7f7;
+    font-size: 0.95rem; /* Slightly smaller font size for a balanced look */
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    /* Enhancing focus state with border color and subtle shadow */
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border-color: #3498db; /* Highlight input with a blue border on focus */
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5); /* Soft glow effect */
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #555; /* Darker grey for better readability */
+    font-size: 1rem; /* Optimal font size for readability */
+    font-weight: 500; /* Medium weight for clear legibility */
+    transition: color 0.2s; /* Smooth transition for any color change */
+}
+
+button[type="submit"],
+button {
+    background-color: #4CAF50; /* Consistent color for submission or action buttons */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px; /* Fully rounded corners for a modern pill shape */
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+
+    /* Consistent margin and display properties */
+    display: inline-block;
+    margin: 20px 0;
+}
+
+button[type="submit"]:hover,
+button:hover {
+    background-color: #43a047; /* Slightly darker green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 128, 0, 0.2); /* Subtle shadow for a floating effect */
+}
+
+/* Special style for the Apply Discount button to differentiate it */
+button[type="submit"] {
+    background-color: #3498db; /* Stylish blue color */
+    margin-top: 10px; /* Adjusted top margin */
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9; /* A darker shade for the hover state */
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4); /* Matching shadow color */
+}
+
+
+
+ul {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+li {
+    padding: 10px;
+    border-bottom: 1px solid #eaeaea;
+    line-height: 1.6;
+}
+
+strong {
+    font-weight: bold;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.button {
+    background-color: #3498db; /* Stylish blue for primary actions */
+    margin-top: 25px; /* More space above the button */
+}
+
+.button:hover {
+    background-color: #2980b9; /* Darker shade for hover effect */
+}
+/* Styles for flashed messages */
+.message {
+    padding: 15px;
+    margin: 20px auto; /* Centering the message */
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    transition: opacity 0.5s ease, transform 0.3s ease;
+    animation: fadeIn 0.5s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: block;
+    max-width: 90%; /* Ensuring the message doesn't span the full width */
+    background-position: left center; /* For potential icons or background effects */
+}
+
+.message.success {
+    background-color: #e9f6ec;
+    color: #27ae60;
+    border-left: 5px solid #2ecc71;
+}
+
+.message.error {
+    background-color: #ffebeb;
+    color: #c0392b;
+    border-left: 5px solid #e74c3c;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media only screen and (max-width: 768px) {
+    .container {
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+        font-size: 2rem; /* Slightly smaller to fit tablet screens */
+    }
+
+
+
+    ul {
+        padding: 0;
+        margin-top: 15px;
+    }
+
+    li {
+        padding: 8px;
+        font-size: 0.95rem; /* Slightly reduced font size for list items */
+    }
+
+    .button {
+        padding: 12px 20px; /* Adjusted padding for a more compact button */
+    }
+    .message {
+        font-size: 0.95rem; /* Slightly smaller font size for tablets */
+        padding: 8px; /* Reduced padding for a more compact layout */
+        border-radius: 4px; /* Slightly smaller border-radius */
+    }
+
+    .message.success,
+    .message.error {
+        border-left-width: 4px; /* Slightly thinner border-left for consistency */
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    body {
+        padding: 10px; /* Reduced padding for more screen real estate */
+    }
+
+    .container {
+        padding: 15px; /* Smaller padding for a tighter layout */
+    }
+
+    h1 {
+        font-size: 1.75rem; /* Further reduced for small screens */
+    }
+
+    label {
+        font-size: 0.9rem; /* Smaller label text */
+    }
+
+    input[type="text"],
+    input[type="email"] {
+        padding: 10px; /* Reduced padding for inputs */
+    }
+
+    button {
+        padding: 10px 15px; /* Smaller buttons for compact design */
+        font-size: 1rem; /* Slightly smaller font size for buttons */
+    }
+    .message {
+        font-size: 0.9rem; /* Even smaller font size for mobile devices */
+        padding: 6px; /* More compact padding for small screens */
+        border-radius: 3px; /* More subtle border-radius for a softer look */
+    }
+
+    .message.success,
+    .message.error {
+        border-left-width: 3px; /* Adjust border-left to maintain visual balance */
+    }
+}

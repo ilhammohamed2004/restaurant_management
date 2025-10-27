@@ -1,0 +1,176 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: #333;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.add-new-btn {
+    display: inline-block;
+    background: #6a11cb;
+    color: white;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.header{
+    display: flex;
+    justify-content: right;
+}
+.add-new-btn:hover {
+    background-color: #2575fc;
+}
+a{
+    display: inline-block;
+    background: #6a11cb;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 10px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+a:hover {
+    background-color: #2575fc;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+thead {
+    background-color: #f7f7f7;
+}
+
+th, td {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+th {
+    color: #6a11cb;
+}
+
+tr:hover {
+    background-color: #f4f4f4;
+}
+
+button {
+    background: #f22400;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #e53e30;
+    opacity: 0.9;
+}
+
+form {
+    display: inline;
+}
+.back-button {
+    display: inline-block;
+    background-color: #4C5F6B;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 10px; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: 40px;
+}
+
+.back-button:hover {
+    background-color: #394D59;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.back-button i { 
+    margin-right: 5px;
+}
+/* Base styling for all flash messages */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(-20px);
+    opacity: 0;
+    animation: slideDownFadeIn 0.5s ease forwards;
+}
+
+/* Keyframes for animation */
+@keyframes slideDownFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success messages */
+.success {
+    background-color: #e9f6ec;
+    color: #2d7d46;
+    border-left: 5px solid #2d7d46;
+}
+
+/* Error messages */
+.error {
+    background-color: #fbeaea;
+    color: #d93025;
+    border-left: 5px solid #d93025;
+}
+
+/* Information messages */
+.info {
+    background-color: #e8f4fd;
+    color: #1077f7;
+    border-left: 5px solid #1077f7;
+}
+
+/* Close button (optional) */
+.flash-message .close {
+    cursor: pointer;
+    float: right;
+    font-size: 20px;
+    line-height: 15px;
+    padding: 10px;
+}
+
+.flash-message .close:hover {
+    color: #000;
+}

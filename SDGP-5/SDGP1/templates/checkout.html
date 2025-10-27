@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+</head>
+<body>
+    <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+        <h1>Checkout</h1>
+        <form method="post">
+            <h3>Discount Code</h3>
+            <label for="discount_code">Enter your discount code:</label>
+            <input type="text" id="discount_code" name="discount_code" placeholder="Discount Code">
+            <button type="submit">Apply Discount</button>
+        </form>
+
+        <form action="{{ url_for('payment') }}" method="get">
+            <input type="hidden" name="location_id" value="{{ session.get('location_id') }}">
+
+            <h3>Customer Information</h3>
+            <input type="hidden" name="location_id" value="{{ location_id }}">
+
+                <label for="customer_name">Name:</label>
+                <input type="text" id="customer_name" name="customer_name" required>
+            
+                <label for="customer_email">Email:</label>
+                <input type="email" id="customer_email" name="customer_email" required>
+            
+            
+
+            <h2>Your Basket</h2>
+            <ul>
+                {% for item in basket %}
+                    <li>
+                        {{ item['name'] }} -
+                        {% if item['size'] and item['size'] != 'N/A' %}
+                            Size: {{ item['size'] | capitalize }} -
+                        {% endif %}
+                        Quantity: {{ item['quantity'] }} -
+                        Price: £{{ item['price'] }}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Subtotal:</strong> £{{ "%.2f" | format(subtotal) }}</p>
+            {% if discount_applied %}
+                <p><strong>Discount Applied:</strong> -£{{ "%.2f" | format(discount_amount) }}</p>
+            {% endif %}
+            <p><strong>Service Fee:</strong> £{{ "%.2f" | format(service_fee) }}</p>
+            <p><strong>Total Price:</strong> £{{ "%.2f" | format(total_price) }}</p>
+
+            <button type="submit" class="button">Proceed to Payment</button>
+        </form>
+    </div>
+</body>
+</html>

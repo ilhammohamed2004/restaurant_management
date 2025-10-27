@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='payment.css') }}">
+    <title>Payment</title>
+</head>
+<body>
+
+    <div class="payment-container">
+        <div id="flash-messages">
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        
+        
+        <h2>Payment Details</h2>
+        <form class="payment-form" action="{{ url_for('place_order') }}" method="post">
+            <input type="hidden" name="location_id" value="{{ session.get('location_id') }}">
+
+            <div class="form-group">
+                <label for="cardName">Name on Card:</label>
+                <input type="text" id="cardName" name="cardName" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" name="cardNumber" maxlength="16" pattern="\d{16}" required placeholder="1234 5678 9012 3456">
+            </div>
+    
+            <div class="form-group">
+                <label for="expMonth">Expiry Month:</label>
+                <select id="expMonth" name="expMonth" required>
+                    <option value="">Month</option>
+                    {% for month in range(1, 13) %}
+                        <option value="{{ '%02d' | format(month) }}">{{ '%02d' | format(month) }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+    
+            <div class="form-group">
+                <label for="expYear">Expiry Year:</label>
+                <select id="expYear" name="expYear" required>
+                    <option value="">Year</option>
+                    {% for year in years_range %}
+                        <option value="{{ year }}">{{ year }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+    
+            <div class="form-group">
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" maxlength="3" pattern="\d{3}" required placeholder="123">
+            </div>
+    
+            <div class="total-amount">
+                {% if session.grand_total %}
+                    <p><strong>Total to pay:</strong> £{{ "%.2f"|format(session.grand_total) }}</p>
+                {% else %}
+                    <p>Error: Total payment amount not found.</p>
+                {% endif %}
+            </div>
+    
+            <button type="submit" class="button">Pay Now</button>
+        </form>
+    </div>
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById('payment-form');
+    const errorMessagesDiv = document.getElementById('error-messages');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let errors = validateForm();
+
+        if (errors.length > 0) {
+            displayErrors(errors);
+        } else {
+            form.submit(); // Submit form if validation passes
+        }
+    });
+
+    function validateForm() {
+        let errors = [];
+        const cardNumber = document.getElementById('cardNumber').value;
+        const cvv = document.getElementById('cvv').value;
+        const expMonth = document.getElementById('expMonth').value;
+        const expYear = document.getElementById('expYear').value;
+
+        if (cardNumber.length !== 16 || isNaN(cardNumber)) {
+            errors.push("Card number must be 16 digits.");
+        }
+
+        if (cvv.length !== 3 || isNaN(cvv)) {
+            errors.push("CVV must be 3 digits.");
+        }
+
+        if (isExpired(expMonth, expYear)) {
+            errors.push("Your card is expired.");
+        }
+
+        return errors;
+    }
+
+    function displayErrors(errors) {
+        errorMessagesDiv.innerHTML = ''; // Clear existing errors
+        errors.forEach(error => {
+            const p = document.createElement('p');
+            p.textContent = error;
+            errorMessagesDiv.appendChild(p);
+        });
+    }
+
+    function isExpired(month, year) {
+        const currentYear = new Date().getFullYear();
+        const currentMonth = new Date().getMonth() + 1;
+        return year < currentYear || (year == currentYear && month < currentMonth);
+    }
+});
+
+</script>
+</body>
+</html>
+

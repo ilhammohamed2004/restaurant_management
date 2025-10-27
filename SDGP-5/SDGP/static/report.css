@@ -1,0 +1,132 @@
+/* Common styles */
+body {
+    background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+    min-height: 100vh;
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+.container {
+    max-width: 500px; /* Smaller container */
+    margin: auto;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+button {
+    cursor: pointer;
+    background-color: #808080;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #a9a9a9;
+}
+
+/* Specific styles for each page */
+/* Generate Reports page */
+.report-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px; /* Adjusted */
+}
+
+/* Style for the header inside the form */
+form h1 {
+    color: #000; /* Black color for the header */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+label {
+    margin-bottom: 5px;
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+}
+
+/* Reservation Report page */
+.reservation-report-container {
+    background: #fff; /* Professional white background */
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.reservation-report-container img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+}
+
+/* Back to Dashboard button styled as Generate button */
+.dashboard-link {
+    display: block; /* Ensures the link behaves like a block element */
+    background-color: #808080; /* Same as button */
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 20px; /* Added margin on top */
+    width: 100%; /* Same width as buttons */
+    box-sizing: border-box; /* Box sizing as buttons */
+    transition: background-color 0.3s ease;
+}
+
+.dashboard-link:hover {
+    background-color: #a9a9a9; /* Same hover effect as button */
+}

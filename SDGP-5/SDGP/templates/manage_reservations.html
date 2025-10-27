@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Reservations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="reservation-management-container">
+    <a href="{{ url_for('reservation_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+    <h2 class="reservation-title">Table Reservations</h2>
+    <table class="reservation-table">
+        <thead>
+            <tr class="reservation-table-header">
+                <th>ID</th>
+                <th>Location</th>
+                <th>Reserved By</th> 
+                <th>Start Time</th> 
+                <th>End Time</th> 
+                <th>Number of Guests</th>
+                <th>Status</th>
+                <th>Table Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reservation in reservations %}
+            <tr class="reservation-row">
+                <td>{{ reservation.reservation_id }}</td>
+                <td>{{ reservation.location_city }} - {{ reservation.location_address }}</td>
+                <td>{{ reservation.name }}</td>
+                <td>{{ reservation.reservation_start_time.strftime('%Y-%m-%d %H:%M') if reservation.reservation_start_time else '' }}</td>
+
+                <td>{{ reservation.reservation_end_time.strftime('%Y-%m-%d %H:%M') if reservation.reservation_end_time else '' }}</td>
+                <td>{{ reservation.number_of_guests }}</td>
+                <td>{{ reservation.status }}</td>
+                <td>{{ reservation.table_number }}</td>
+                <td>
+                    <a href="{{ url_for('edit_reservation', reservation_id=reservation.reservation_id) }}" class="manage-button">Manage</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

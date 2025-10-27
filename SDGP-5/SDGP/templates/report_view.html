@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
+    <title>Reservation Report</title>
+</head>
+<body>
+    <div class="container reservation-report-container">
+        <h2>Reservation Report</h2>
+        {% if plot_url %}
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Report" class="reservation-report-img"><br><br>
+        {% else %}
+            <p>No data available for the selected time span.</p>
+        {% endif %}
+        <a href="{{ url_for('choose_report') }}" class="dashboard-link">Generate Another Report</a>
+        <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

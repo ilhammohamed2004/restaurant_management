@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Stock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="body-inventory">
+<div class="update-stock-form"> 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <h2 class="update-stock-title">Update Stock: {{ ingredient_name }}</h2> 
+    <form action="{{ url_for('update_stock', ingredient_id=ingredient_id, location_id=location_id) }}" method="post">
+        <div class="form-group"> 
+            <label for="new_stock" class="form-label">New Stock Level:</label>
+            <input type="number" id="new_stock" name="new_stock" class="form-input" value="{{ current_stock }}" step="any" required> <!-- Updated class name -->
+        </div>
+        <button type="submit" class="submit-button">Update</button> 
+    </form>
+    <a href="{{ url_for('inventory') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+</body>
+</html>

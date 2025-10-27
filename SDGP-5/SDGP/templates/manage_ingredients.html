@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Ingredients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="ing-body">
+    <div class="ing-content-container">
+        <a href="{{ url_for('inventory_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2 class="ing-h2">Manage Ingredients</h2>
+        <form action="{{ url_for('manage_ingredients') }}" method="post" class="ing-form">
+            <input type="hidden" name="action" value="add" class="ing-input">
+            <label for="name" class="ing-label">Ingredient Name:</label>
+            <input type="text" id="name" name="name" class="ing-input" required>
+            <label for="unit" class="ing-label">Unit (optional):</label>
+            <input type="text" id="unit" name="unit" class="ing-input">
+            <button type="submit" class="ing-button">Add Ingredient</button>
+        </form>        
+        <ul class="ing-list">
+            {% for ingredient_id, name, unit in ingredients %}
+            <li class="ing-list-item">
+                <form action="{{ url_for('manage_ingredients') }}" method="post" class="ing-form">
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="ingredient_id" value="{{ ingredient_id }}">
+                    <div style="flex-grow: 1; display: flex; gap: 10px; align-items: center;">
+                        <input type="text" name="name" value="{{ name }}" class="ing-input" required placeholder="Ingredient Name">
+                        <input type="text" name="unit" value="{{ unit }}" class="ing-input" placeholder="Unit (optional)">
+                    </div>
+                    <div class="ing-actions">
+                        <button type="submit" class="ing-update-button">Update</button>
+                        <button type="button" class="ing-delete-button" onclick="if(confirm('Are you sure you want to delete this ingredient?')) { document.getElementById('delete-form-{{ ingredient_id }}').submit(); }">
+                            Delete
+                        </button>
+                        
+                    </div>
+                </form>
+                <form id="delete-form-{{ ingredient_id }}" action="{{ url_for('manage_ingredients') }}" method="post" style="display: none;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="ingredient_id" value="{{ ingredient_id }}">
+                </form>
+            </li>
+            
+            
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

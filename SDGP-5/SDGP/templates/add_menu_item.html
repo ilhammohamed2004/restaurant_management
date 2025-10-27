@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Menu Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_item.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        function togglePriceFields(category) {
+            console.log("Selected category:", category); // Debugging line
+
+            var genericPriceGroup = document.getElementById('generic_price_group');
+            var sizeSpecificPricesGroup = document.getElementById('size_specific_prices_group');
+
+            if (category === 'Pizza') {
+                console.log("Showing size-specific price fields."); // Debugging line
+                genericPriceGroup.style.display = 'none';
+                sizeSpecificPricesGroup.style.display = 'block';
+            } else {
+                console.log("Showing generic price field."); // Debugging line
+                genericPriceGroup.style.display = 'block';
+                sizeSpecificPricesGroup.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <h1>Add New Menu Item</h1>
+        <form action="{{ url_for('add_menu_item') }}" method="post">
+            <label for="category_name">Category:</label>
+            <select id="category_name" name="category_name" onchange="togglePriceFields(this.options[this.selectedIndex].text)">
+                <option value="">Select a category</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description">
+
+            <div class="form-group" id="generic_price_group" style="display:none;">
+                <label for="price">Price:</label>
+                <input type="number" id="price" name="price" step="0.01">
+            </div>
+
+            <div id="size_specific_prices_group" style="display:none;">
+                <div class="form-group">
+                    <label for="small_price">Small Size Price:</label>
+                    <input type="number" id="small_price" name="small_price" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="medium_price">Medium Size Price:</label>
+                    <input type="number" id="medium_price" name="medium_price" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="large_price">Large Size Price:</label>
+                    <input type="number" id="large_price" name="large_price" step="0.01">
+                </div>
+            </div>
+
+            <button type="submit">Add Item</button>
+        </form>
+        <a href="{{ url_for('manage_menu_items') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Menu Items</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            togglePriceFields(document.getElementById('category_name').value);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Category</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_category.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <h1>Edit Category</h1>
+        <form action="" method="post">
+            <label for="name">Category Name:</label>
+            <input type="text" id="name" name="name" value="{{ category['name'] }}" required>
+            <button type="submit">Update Category</button>
+        </form>
+        <a href="{{ url_for('manage_categories') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Categories </a>
+    </div>
+</body>
+</html>

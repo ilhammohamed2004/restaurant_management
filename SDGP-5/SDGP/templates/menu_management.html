@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+<div class="dashboard-container">
+    <h2 class="dash-h2">Menu Management</h2>
+    <a href="{{ url_for('manage_menu_items') }}" class="dashboard-link">Manage Menu Items</a>
+    <a href="{{ url_for('manage_categories') }}" class="dashboard-link">Manage Categories</a>
+    <a href="{{ url_for('manage_menu_item_ingredients') }}" class="dashboard-link">Manage Menu Item Ingredients</a>
+
+
+    
+    <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+</div>
+</body>
+</html>

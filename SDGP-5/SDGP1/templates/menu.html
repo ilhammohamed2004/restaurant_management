@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu for {{ category_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+
+        
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    <div class="header">
+        <div class="logo-container">
+            <a href="{{ '/categories?location_id=' + (session.get('location_id') or '') }}">
+                <img src="/static/logo.jpg" alt="Horizon Restaurant Logo" class="logo">
+            </a>
+        </div>
+        <h1>Menu for {{ category_name }}</h1>
+        <div class="basket-container">
+            <a href="/basket" class="basket-icon">
+                🛒 <span id="itemCount">0</span>
+            </a>
+        </div>
+    </div>
+    
+    
+
+<div class="menu-container">
+    {% for item in menu_items %}
+    <div class="menu-item">
+        <div class="item-details">
+            <h3 id="name-{{ item.item_id }}" data-price="{{ item.price }}">{{ item.name }}</h3>
+
+            <p>{{ item.description }}</p>
+            {% if category_name != 'Pizza' %}
+            <div class="size-container">
+                <label for="size-{{ item.item_id }}">Size:</label>
+                <select id="size-{{ item.item_id }}">
+                    <option value="small" data-price="{{ item.small_price }}">Small - £{{ item.small_price }}</option>
+                    <option value="medium" data-price="{{ item.medium_price }}">Medium - £{{ item.medium_price }}</option>
+                </select>
+            </div>
+            {% endif %}
+
+                <div class="controls-row">
+                    {% if category_name == 'Pizza' %}
+                    <div class="size-container">
+                        <label for="size-{{ item.item_id }}">Size:</label>
+                        <select id="size-{{ item.item_id }}">
+                            <option value="small" data-price="{{ item.small_price }}">Small - £{{ item.small_price }}</option>
+                            <option value="medium" data-price="{{ item.medium_price }}">Medium - £{{ item.medium_price }}</option>
+                            <option value="large" data-price="{{ item.large_price }}">Large - £{{ item.large_price }}</option>
+                        </select>
+                    </div>
+                    
+                    {% endif %}
+
+                <div class="quantity-container">
+                    <button onclick="decreaseQuantity('{{ item.item_id }}')">-</button>
+                    <input type="text" id="quantity-{{ item.item_id }}" value="1" readonly>
+                    <button onclick="increaseQuantity('{{ item.item_id }}')">+</button>
+                </div>
+            </div>
+
+            <button class="a-button" onclick="addToBasket('{{ item.item_id }}', '{{ category_name }}')">Add to Basket</button>
+        </div>
+        <div class="item-image">
+            <img src="{{ url_for('static', filename=item.name + '.jpeg') }}" alt="{{ item.name }}" class="menu-item-image">
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    <p>&copy; 2024 Horizon Restaurant. All rights reserved.</p>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="/make_reservation">reserve a table</a>
+    </div>
+</footer>
+
+
+    
+    
+
+    <script>
+
+
+function addToBasket(item_id, category_name) {
+    var name = document.getElementById("name-" + item_id).textContent;
+    var quantity = parseInt(document.getElementById("quantity-" + item_id).value);
+    var size = 'N/A';
+    var price;
+
+    if (category_name === 'Pizza') {
+        var sizeElement = document.getElementById("size-" + item_id);
+        size = sizeElement.value;
+        var selectedOption = sizeElement.options[sizeElement.selectedIndex];
+        price = selectedOption.getAttribute('data-price');
+    } else {
+        var sizeElement = document.getElementById("size-" + item_id);
+        size = sizeElement.value;
+        var selectedOption = sizeElement.options[sizeElement.selectedIndex];
+        price = selectedOption.getAttribute('data-price');
+    }
+
+    if (!price) {
+        console.error("Price not found for item.");
+        return; // Exit the function if price is not determined
+    }
+
+    var basket = JSON.parse(sessionStorage.getItem('basket') || '[]');
+    var existingItem = basket.find(item => item.item_id === item_id && item.size === size);
+
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        basket.push({ item_id, name, size, quantity, price: parseFloat(price) });
+    }
+
+    sessionStorage.setItem('basket', JSON.stringify(basket));
+    updateItemCount();
+    showToast("Item added to basket!");
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.className = "toast"; // Reset any previous animations
+    toast.textContent = message; // Set the text of the toast
+    toast.classList.add("show"); // Make the toast visible
+
+    // Hide the toast after 3 seconds
+    setTimeout(() => { toast.classList.remove("show"); }, 3000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateItemCount(); // Update the item count on page load
+    // You can also call updateBasketView() here if needed
+});
+
+function updateItemCount() {
+    const basket = JSON.parse(sessionStorage.getItem('basket') || '[]');
+    const totalCount = basket.reduce((acc, item) => acc + item.quantity, 0);
+    console.log("Total items in basket:", totalCount); // Debugging line
+    document.getElementById('itemCount').textContent = totalCount;
+}
+function increaseQuantity(itemId) {
+    var input = document.getElementById('quantity-' + itemId);
+    var currentValue = parseInt(input.value, 10);
+    input.value = currentValue + 1;
+}
+
+function decreaseQuantity(itemId) {
+    var input = document.getElementById('quantity-' + itemId);
+    var currentValue = parseInt(input.value, 10);
+    if (currentValue > 1) { // Prevents the quantity from going below 1
+        input.value = currentValue - 1;
+    }
+}
+
+    </script>
+    
+</body>
+</html>

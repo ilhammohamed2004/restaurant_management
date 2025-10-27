@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('orders_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back </a>
+        <h1>Orders</h1>
+        <div class="search-filters">
+            <div class="filter-item">
+                <label for="searchOrderNumber">Search by Order Number:</label>
+                <input type="text" id="searchOrderNumber" onkeyup="filterTable()" placeholder="Search order number...">
+            </div>
+            <div class="filter-item">
+                <label for="searchInput">Search by Customer Name:</label>
+                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search by customer name...">
+            </div>
+            <div class="filter-item">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate" onchange="filterTable()">
+            </div>
+            <div class="filter-item">
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate" onchange="filterTable()">
+            </div>
+            <div class="filter-item">
+                <label for="locationFilter">Location:</label>
+                <select id="locationFilter" onchange="filterTable()">
+                    <option value="">Select Location</option>
+                    {% for location in locations %}
+                    <option value="{{ location.city }}, {{ location.address }}">{{ location.city }}, {{ location.address }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="status-filters">
+            <select id="statusFilter" onchange="filterTable()">
+                <option value="">Filter by Status</option>
+                <option value="Placed">Placed</option>
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="paymentStatusFilter" onchange="filterTable()">
+                <option value="">Filter by Payment Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+            </select>
+        </div>
+                
+        
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total Price</th>
+                    <th>Payment Status</th>
+                    <th>Payment Method</th>
+                    <th>Location</th>
+                    <th>Order Details</th>
+                    <th>Manage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.order_id }}</td>
+                    <td>{{ order.customer_name }}</td>
+                    <td>{{ order.customer_email }}</td>
+                    <td>{{ order.order_date }}</td>
+                    <td><span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span></td>
+                    <td>{{ order.total_price }}</td>
+                    <td>{{ order.payment_status }}</td>
+                    <td>{{ order.payment_method }}</td>
+                    <td>{{ order.city }}, {{ order.location_address }}</td>
+                    <td>
+                        <button class="summary-button" onclick="openModal('details{{ order.order_id }}')">View Details</button>
+                        <div id="details{{ order.order_id }}" style="display:none;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Item Name</th>
+                                        <th>Quantity</th>
+                                        <th>Item Price</th>
+                                        <th>Size</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if order.order_details %}
+                                        {% for detail in order.order_details.split(';') %}
+                                            {% set parts = detail.split(':') %}
+                                            {% if parts|length >= 4 %}
+                                                <tr>
+                                                    <td>{{ parts[0] }}</td> 
+                                                    <td>{{ parts[1] }}</td> 
+                                                    <td>{{ parts[2] }}</td>
+                                                    <td>{{ parts[3] }}</td>
+                                                    <td>{{ parts[1]|float * parts[2]|float }}</td> 
+                                                </tr>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="5">No details available</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                                
+                            </table>
+                        </div>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('manage_orders', order_id=order.order_id) }}" class="manage-button">Manage</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Order Details</h2>
+            <div id="modalBody"></div> 
+        </div>
+    </div>
+    
+
+    <script>
+function filterTable() {
+    var inputOrderNumber = document.getElementById("searchOrderNumber").value.trim();
+    var inputCustomerName = document.getElementById("searchInput").value.toUpperCase();
+    var table = document.getElementsByTagName("table")[0];
+    var tr = table.getElementsByTagName("tr");
+    var startDate = document.getElementById("startDate").value ? new Date(document.getElementById("startDate").value) : null;
+    var endDate = document.getElementById("endDate").value ? new Date(document.getElementById("endDate").value) : null;
+    var locationFilter = document.getElementById("locationFilter").value.toUpperCase();
+    var statusFilter = document.getElementById("statusFilter").value.toUpperCase();
+    var paymentStatusFilter = document.getElementById("paymentStatusFilter").value.toUpperCase();
+
+    for (let i = 1; i < tr.length; i++) {
+        let tdOrderNumber = tr[i].getElementsByTagName("td")[0];
+        let tdDate = tr[i].getElementsByTagName("td")[3];
+        let tdLocation = tr[i].getElementsByTagName("td")[8];
+        let tdStatus = tr[i].getElementsByTagName("td")[4];
+        let tdPaymentStatus = tr[i].getElementsByTagName("td")[6];
+        let tdCustomerName = tr[i].getElementsByTagName("td")[1];
+
+        if (tdOrderNumber && tdDate && tdLocation && tdStatus && tdPaymentStatus && tdCustomerName) {
+            let orderNumberText = tdOrderNumber.textContent || tdOrderNumber.innerText;
+            let dateText = new Date(tdDate.textContent || tdDate.innerText);
+            let locationText = tdLocation.textContent || tdLocation.innerText;
+            let statusText = tdStatus.textContent || tdStatus.innerText;
+            let paymentStatusText = tdPaymentStatus.textContent || tdPaymentStatus.innerText;
+            let customerNameText = tdCustomerName.textContent || tdCustomerName.innerText;
+
+            if ((inputOrderNumber === "" || orderNumberText === inputOrderNumber) &&
+                customerNameText.toUpperCase().indexOf(inputCustomerName) > -1 &&
+                (startDate === null || dateText >= startDate) &&
+                (endDate === null || dateText <= endDate) &&
+                (locationFilter === "" || locationText.toUpperCase().indexOf(locationFilter) > -1) &&
+                (statusFilter === "" || statusText.toUpperCase().indexOf(statusFilter) > -1) &&
+                (paymentStatusFilter === "" || paymentStatusText.toUpperCase().indexOf(paymentStatusFilter) > -1)) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+
+
+        
+        function openModal(detailsId) {
+            var modal = document.getElementById("orderModal");
+            var modalBody = document.getElementById("modalBody");
+            var orderDetails = document.getElementById(detailsId);
+        
+            if (orderDetails) {
+                modal.style.display = "block";
+                modalBody.innerHTML = orderDetails.innerHTML;
+            } else {
+                console.error("No details found for the specified ID: " + detailsId);
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById("orderModal").style.display = "none";
+        }
+        </script>
+        
+</body>
+</html>

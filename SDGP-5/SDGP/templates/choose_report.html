@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+<div class="dashboard-container">
+    <p class="dash-p"><a href="{{ url_for('generate_reports') }}" class="dashboard-link">Reservation Report</a></p>
+    <p class="dash-p"><a href="{{ url_for('order_generate_reports') }}" class="dashboard-link">Orders Report</a></p>
+</div>
+</body>
+</html>

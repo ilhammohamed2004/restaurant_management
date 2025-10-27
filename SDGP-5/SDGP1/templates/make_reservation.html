@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make a Reservation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='reservation.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="content-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        {% endwith %}
+      
+        <h2>Make a Reservation</h2>
+        <form action="{{ url_for('make_reservation') }}" method="post">
+            <div class="form-group">
+                <label for="date">Reservation Date:</label>
+                <input type="date" id="date" name="date" required min="{{ current_date }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="start_time">Start Time:</label>
+                <select name="start_time" id="start_time">
+                    {% for hour in range(12, 24) %}
+                    <option value="{{ '%02d' % hour }}:00">{{ '%02d' % hour }}:00</option>
+                    <option value="{{ '%02d' % hour }}:30">{{ '%02d' % hour }}:30</option>
+                    {% endfor %}
+                    <option value="00:00">00:00</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="end_time">End Time:</label>
+                <select name="end_time" id="end_time">
+                    {% for hour in range(12, 24) %}
+                    <option value="{{ '%02d' % hour }}:00">{{ '%02d' % hour }}:00</option>
+                    <option value="{{ '%02d' % hour }}:30">{{ '%02d' % hour }}:30</option>
+                    {% endfor %}
+                    <option value="00:00">00:00</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="number_guests">Number of Guests:</label>
+                <input type="number" id="number_guests" name="number_guests" required min="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location:</label>
+                <select name="location_id" id="location_id">
+                    {% for location_id, city in locations %}
+                        <option value="{{ location_id }}">{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="div-button">
+                <button type="submit" class="centered-button">Submit Reservation</button>
+            </div>
+        </form>
+        
+    </div>
+</body>
+</html>

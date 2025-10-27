@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
+</head>
+<body>
+    <div class="container report-container">
+        <form action="{{ url_for('generate_reports') }}" method="post">
+            <h1>Generate Reports</h1>
+            <div>
+                <label for="location_id">Location:</label>
+                <select name="location_id" id="location_id">
+                    <option value="1">Bristol</option>
+                    <option value="2">Cardiff</option>
+                </select>
+            </div>
+            <div>
+                <label for="start_date">Start Date:</label>
+                <input type="date" id="start_date" name="start_date" required>
+            </div>
+            <div>
+                <label for="end_date">End Date:</label>
+                <input type="date" id="end_date" name="end_date" required>
+            </div>
+            <button type="submit">Generate</button>
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+        </form>
+    </div>
+</body>
+</html>

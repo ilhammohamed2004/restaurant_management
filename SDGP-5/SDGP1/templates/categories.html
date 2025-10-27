@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Horizon Restaurant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>           
+    <header>
+        <div class="logo-container">
+            <a href="{{ '/categories?location_id=' + (session.get('location_id') or '') }}">
+
+                <img src="/static/logo.jpg" alt="Horizon Restaurant Logo" class="logo">
+            </a>
+        </div>
+        <div class="basket-container">
+            <a href="/basket" class="basket-icon">
+                🛒 <span id="itemCount">0</span>
+            </a>
+        </div>
+        <div class="header-content">
+            <h1>Horizon Restaurant</h1>
+            <nav>
+                <ul>
+                    <li><a href="/feedback">Provide Feedback</a></li>
+                    <li><a href="/make_reservation">Reserve a table</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section class="categories-container">
+            <h2>Select a Category</h2>
+            <div class="buttons-container">
+                {% for category in categories %}
+                    <button onclick="redirectToMenu(this.getAttribute('data-category'))" data-category="{{ category.name }}">{{ category.name }}</button>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Horizon Restaurant. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+        </div>
+    </footer>
+    <script>
+        function redirectToMenu(categoryName) {
+            let encodedCategoryName = encodeURIComponent(categoryName);
+            let url = "{{ url_for('show_menu', category_name='__placeholder__') }}".replace('__placeholder__', encodedCategoryName);
+            window.location.href = url;
+        }
+        function updateItemCount() {
+    const basket = JSON.parse(sessionStorage.getItem('basket') || '[]');
+    const totalCount = basket.reduce((acc, item) => acc + item.quantity, 0);
+    console.log("Total items in basket:", totalCount); // Debugging line
+    document.getElementById('itemCount').textContent = totalCount;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    updateItemCount(); // Update the item count on page load
+    // You can also call updateBasketView() here if needed
+});
+
+    </script>
+</body>
+</html>

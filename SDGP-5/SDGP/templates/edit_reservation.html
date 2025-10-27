@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Reservation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="content-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <h2>Edit Reservation</h2>
+        
+        <!-- Update Reservation Form -->
+        <form action="" method="post">
+            <div class="form-group">
+                <label for="date">Reservation Date:</label>
+                <input type="date" id="date" name="date" required min="{{ current_date }}" value="{{ reservation_date }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="start_time">Start Time:</label>
+                <select name="start_time" id="start_time">
+                    {% for hour in range(12, 24) %}
+                        <option value="{{ '%02d' % hour }}:00" {% if start_time == ('%02d' % hour ~ ':00') %}selected{% endif %}>{{ '%02d' % hour }}:00</option>
+                        <option value="{{ '%02d' % hour }}:30" {% if start_time == ('%02d' % hour ~ ':30') %}selected{% endif %}>{{ '%02d' % hour }}:30</option>
+                    {% endfor %}
+                    <option value="00:00" {% if start_time == '00:00' %}selected{% endif %}>00:00</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="end_time">End Time:</label>
+                <select name="end_time" id="end_time">
+                    {% for hour in range(12, 24) %}
+                        <option value="{{ '%02d' % hour }}:00" {% if end_time == ('%02d' % hour ~ ':00') %}selected{% endif %}>{{ '%02d' % hour }}:00</option>
+                        <option value="{{ '%02d' % hour }}:30" {% if end_time == ('%02d' % hour ~ ':30') %}selected{% endif %}>{{ '%02d' % hour }}:30</option>
+                    {% endfor %}
+                    <option value="00:00" {% if end_time == '00:00' %}selected{% endif %}>00:00</option>
+                </select>
+            </div>
+            
+            {% if user_role == 'Admin' %}
+                <div class="form-group">
+                    <label for="location_id">Location:</label>
+                    <select id="location_id" name="location_id">
+                        <option value="" class="none-option">None</option>
+                        {% for location in locations %}
+                            <option value="{{ location[0] }}" {{ 'selected' if location[0] == current_location_id else '' }}>{{ location[1] }} - {{ location[2] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+                    <option value="Reserved" {% if status == 'Reserved' %} selected {% endif %}>Reserved</option>
+                    <option value="Cancelled" {% if status == 'Cancelled' %} selected {% endif %}>Cancelled</option>
+                </select>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" name="action" value="update" class="centered-button update-button">Update Reservation</button>
+            </div>
+        </form>
+        
+        <!-- Cancellation Form -->
+        {% if status != 'Cancelled' %}
+            <form action="{{ url_for('cancel_reservation', reservation_id=reservation_id) }}" method="post" style="margin-top: 20px;">
+               
+                <div class="form-actions">
+                    <button type="submit" class="centered-button cancel-button" onclick="return confirm('Are you sure you want to cancel this reservation? This action cannot be undone.');">
+                        Cancel Reservation
+                    </button>
+                </div>
+            </form>
+        {% endif %}
+        
+        <a href="{{ url_for('manage_reservations') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Reservations</a>
+    </div>
+
+    <script>
+        function adjustLocationOptions(selectElement) {
+            const noneOption = selectElement.querySelector('.none-option');
+            if (selectElement.value) {
+                noneOption.style.display = 'none';
+            } else {
+                noneOption.style.display = 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const locationSelect = document.getElementById('location_id');
+            adjustLocationOptions(locationSelect);
+        });
+    </script>
+</body>
+</html>

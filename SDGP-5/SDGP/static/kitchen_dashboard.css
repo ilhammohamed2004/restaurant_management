@@ -1,0 +1,248 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dashboard-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.dashboard-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin: 0 -30px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    transition: all 0.3s ease-in-out;
+}
+
+.orders-table thead th {
+    background: linear-gradient(to right, #34495e, #2c3e50);
+    color: #ffffff;
+    padding: 20px;
+    text-align: left;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+
+.orders-table tbody tr {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.orders-table tbody td {
+    padding: 20px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.orders-table tbody tr:hover {
+    background-color: #ecf0f1;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+button, .actions{
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    margin: 5px;
+}
+
+button:hover, .actions:hover {
+    background-color: #2980b9;
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.actions:active {
+    transform: scale(0.98);
+    background-color: darken(#3498db, 10%);
+}
+
+
+.order-details {
+    background-color: #f8f9fa;
+    display: none;
+    padding: 15px;
+    border-top: 3px solid #bdc3c7;
+}
+
+.order-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-details li {
+    padding: 10px 0;
+    border-bottom: 1px solid #bdc3c7;
+}
+
+.preparing { background-color: #f1c40f; }
+.preparing:hover { background-color: #f39c12; }
+
+.completed { background-color: #2ecc71; }
+.completed:hover { background-color: #27ae60; }
+
+.pending { background-color: #3498db; }
+.pending:hover { background-color: #2980b9; }
+
+.cancelled { background-color: #e74c3c; }
+.cancelled:hover { background-color: #c0392b; }
+.orders-table, .dashboard-container, button, .actions {
+    border-radius: 8px; 
+}
+input, select, textarea {
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.back-button {
+    display: inline-block;
+    background-color: #4C5F6B;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 10px; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: 20px;
+}
+
+.back-button:hover {
+    background-color: #394D59;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.back-button i { 
+    margin-right: 5px;
+}
+
+/* Base styling for all flash messages */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(-20px);
+    opacity: 0;
+    animation: slideDownFadeIn 0.5s ease forwards;
+}
+
+/* Keyframes for animation */
+@keyframes slideDownFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success messages */
+.success {
+    background-color: #e9f6ec;
+    color: #2d7d46;
+    border-left: 5px solid #2d7d46;
+}
+
+/* Error messages */
+.error {
+    background-color: #fbeaea;
+    color: #d93025;
+    border-left: 5px solid #d93025;
+}
+
+/* Information messages */
+.info {
+    background-color: #e8f4fd;
+    color: #1077f7;
+    border-left: 5px solid #1077f7;
+}
+
+/* Close button (optional) */
+.flash-message .close {
+    cursor: pointer;
+    float: right;
+    font-size: 20px;
+    line-height: 15px;
+    padding: 10px;
+}
+
+.flash-message .close:hover {
+    color: #000;
+}
+@media screen and (max-width: 600px) {
+    .dashboard-container {
+        width: 100%;
+        margin: 5px;
+        padding: 15px;
+    }
+
+    .orders-table, .orders-table tbody, .orders-table tr, .orders-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .orders-table tr {
+        margin-bottom: 15px;
+    }
+
+    .orders-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    .orders-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 50%;
+        padding-right: 15px;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    button, .actions{
+        padding: 8px 16px;
+        width: 100%;
+        text-align: center;
+    }
+}

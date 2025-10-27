@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Discount</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_discount.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    <h1>Update Discount</h1>
+    <form method="post">
+        Discount Code: <input type="text" name="discount_code" value="{{ discount.discount_code }}" required><br>
+        Description: <textarea name="description" required>{{ discount.description }}</textarea><br>
+        Discount Percent: <input type="number" name="discount_percent" value="{{ discount.discount_percent }}" step="0.01" required><br>
+        Start Date: <input type="datetime-local" name="start_date" value="{{ discount.start_date|to_datetime_local }}" required><br>
+        End Date: <input type="datetime-local" name="end_date" value="{{ discount.end_date|to_datetime_local }}" required><br>
+        
+        <input type="submit" value="Update Discount">
+    </form>
+    <a href="{{ url_for('view_discounts') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back </a>
+    </div>
+</body>
+</html>

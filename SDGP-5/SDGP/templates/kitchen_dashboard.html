@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitchen Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='kitchen_dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <a href="{{ url_for('orders_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back </a>
+        <h1>Orders</h1>
+        <div class="table-responsive">
+            <table class="orders-table" id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Details</th>
+                        <th>Estimated Time</th>
+                    </tr>
+                </thead>
+        {% for order in orders %}
+        <tbody>
+        <tr>
+            <td>{{ order.order_id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.order_date }}</td>
+            <td>{{ order.status }}</td>
+            <td>
+                <a href="{{ url_for('update_order_status', order_id=order.order_id, new_status='Preparing') }}" class="actions preparing">Mark as Preparing</a>
+                <a href="{{ url_for('update_order_status', order_id=order.order_id, new_status='Completed') }}" class="actions completed">Mark as Completed</a>
+                
+                <a href="{{ url_for('update_order_status', order_id=order.order_id, new_status='Pending') }}" class="actions pending">Mark as Pending</a>
+                <a href="{{ url_for('update_order_status', order_id=order.order_id, new_status='Cancelled') }}" class="actions cancelled">Cancel Order</a>
+            </td>
+            
+
+            <td>
+                <!-- Button to toggle the details -->
+                <button onclick="toggleDetails('details{{ order.order_id }}')">View Details</button>
+            </td>
+            <td>{{ order.estimated_completion_time or 'Not set' }}</td>
+
+
+        </tr>
+        <tr id="details{{ order.order_id }}" class="order-details" style="display: none;">
+            <td colspan="6">
+                <ul>
+                    {% for item in order.details %}
+                        <li>{{ item.quantity }}x {{ item.name }} ({{ item.size }}) - {{ item.item_price }} each</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+        {% endfor %}
+    </table>
+</div>
+</div>
+
+    <script>
+        function toggleDetails(elementId) {
+            var element = document.getElementById(elementId);
+            if (element) {
+                element.style.display = element.style.display === 'table-row' ? 'none' : 'table-row';
+            } else {
+                console.error('Element not found:', elementId);
+            }
+        }
+        
+
+        
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+    // Retrieve the latest known order ID from localStorage or default to 0
+    let latestOrderId = parseInt(localStorage.getItem('latestOrderId')) || 0;
+
+    function notifyNewOrder(order) {
+        // Using Toastify for the notification
+        Toastify({
+            text: `New order received: Order ID ${order.order_id} from ${order.customer_name}`,
+            duration: 3000,
+            close: true,
+            gravity: "top",
+            position: "right",
+            style: {
+                background: "linear-gradient(to right, #00b09b, #96c93d)",
+            },
+        }).showToast();
+    }
+
+    function updateOrdersTable(orders) {
+        const ordersTable = document.getElementById('ordersTable');
+        let fetchedMaxOrderId = Math.max(...orders.map(order => order.order_id), 0);
+        let isThereANewOrder = false;
+
+        orders.forEach(order => {
+            if (order.order_id > latestOrderId) {
+                notifyNewOrder(order);
+                isThereANewOrder = true;
+            }
+        });
+
+        // Update the table only if there's a new order
+        if (isThereANewOrder) {
+            latestOrderId = fetchedMaxOrderId;
+            localStorage.setItem('latestOrderId', latestOrderId);
+
+
+            let tableContent = `
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Details</th>
+                        <th>Estimated Time</th>
+                    </tr>
+                </thead>`;
+
+                orders.forEach(order => {
+                let orderDetailsContent = order.details.map(item => `<li>${item.quantity}x ${item.name} (${item.size}) - $${item.item_price} each</li>`).join('');
+                tableContent += `
+                <tbody>
+                    <tr>
+                        <td>${order.order_id}</td>
+                        <td>${order.customer_name}</td>
+                        <td>${order.order_date}</td>
+                        <td>${order.status}</td>
+                        <td>
+                            <a class="actions preparing" href="/update_order_status/${order.order_id}/Preparing">Mark as Preparing</a>
+                            <a class="actions completed" href="/update_order_status/${order.order_id}/Completed">Mark as Completed</a>
+                            <a class="actions pending" href="/update_order_status/${order.order_id}/Pending">Mark as Pending</a>
+                            <a class="actions cancelled" href="/update_order_status/${order.order_id}/Cancelled">Cancel Order</a>
+                        </td>
+                        <td>
+                            <button onclick="toggleDetails('details${order.order_id}')">View Details</button>
+                        </td>
+                        <td>${order.estimated_completion_time || 'Not set'}</td>
+                    </tr>
+                    <tr id="details${order.order_id}" class="order-details" style="display: none;">
+                        <td colspan="7"><ul>${orderDetailsContent}</ul></td>
+                    </tr>
+                </tbody>`;
+            });
+
+
+            const ordersTable = document.getElementById('ordersTable');
+            ordersTable.innerHTML = tableContent;
+
+        }
+    }
+
+    setInterval(() => {
+        fetch("{{ url_for('fetch_orders') }}")
+            .then(response => response.json())
+            .then(data => {
+                if (data.orders && data.orders.length > 0) {
+                    updateOrdersTable(data.orders);
+                }
+            })
+            .catch(error => console.error('Error updating orders:', error));
+    }, 5000); // Check for new orders every 5 seconds
+});
+
+
+        </script>
+        
+    
+    
+</body>
+</html>

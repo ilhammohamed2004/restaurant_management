@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="content-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        {% endwith %}
+        
+        <h2>Reservation Details</h2>
+        <p>Reservation ID: {{ reservation.reservation_id }}</p>
+        <p>Location: {{ reservation.location }}</p>
+        <p>Reserved by: {{ reservation.username }}</p>
+        <p>Reservation Start Time: {{ reservation.reservation_start_time }}</p>
+        <p>Reservation End Time: {{ reservation.reservation_end_time }}</p>
+        <p>Number of Guests: {{ reservation.number_of_guests }}</p> 
+        <p>Table Number: {{ reservation.table_number }}</p> 
+        <p>Status: {{ reservation.status }}</p>      
+        
+        
+        <a href="{{ url_for('make_reservation') }}" class="centered-button">Make Another Reservation</a>
+        <a href="{{ url_for('manage_reservations') }}" class="centered-button">Manage Reservations</a>
+    </div>
+    
+</body>
+</html>

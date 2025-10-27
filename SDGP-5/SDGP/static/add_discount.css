@@ -1,0 +1,155 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+form {
+    display: grid;
+    grid-gap: 15px;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+textarea {
+    resize: vertical; /* Allow only vertical resizing */
+}
+
+input[type="submit"] {
+    background-color: #007bff;  /* Vibrant blue */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.2s, transform 0.2s;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.4);
+}
+
+input[type="submit"]:hover, input[type="submit"]:focus {
+    background-color: #0056b3; /* Darker shade of blue */
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+input[type="submit"]:active {
+    background-color: #004085; /* Even darker blue */
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.6);
+    transform: translateY(1px);
+}
+
+
+label {
+    font-weight: bold;
+}
+.back-button {
+    display: inline-block;
+    background-color: #4C5F6B;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 10px; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: 20px;
+}
+
+.back-button:hover {
+    background-color: #394D59;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.back-button i { 
+    margin-right: 5px;
+}
+
+/* Base styling for all flash messages */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(-20px);
+    opacity: 0;
+    animation: slideDownFadeIn 0.5s ease forwards;
+}
+
+/* Keyframes for animation */
+@keyframes slideDownFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success messages */
+.success {
+    background-color: #e9f6ec;
+    color: #2d7d46;
+    border-left: 5px solid #2d7d46;
+}
+
+/* Error messages */
+.error {
+    background-color: #fbeaea;
+    color: #d93025;
+    border-left: 5px solid #d93025;
+}
+
+/* Information messages */
+.info {
+    background-color: #e8f4fd;
+    color: #1077f7;
+    border-left: 5px solid #1077f7;
+}
+
+/* Close button (optional) */
+.flash-message .close {
+    cursor: pointer;
+    float: right;
+    font-size: 20px;
+    line-height: 15px;
+    padding: 10px;
+}
+
+.flash-message .close:hover {
+    color: #000;
+}

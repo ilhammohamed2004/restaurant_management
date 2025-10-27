@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order More Ingredients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="inv-body1">
+<div class="inv-content-container1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <h2>Order More: {{ ingredient_details.name }}</h2>
+    <form action="{{ url_for('order_ingredient', ingredient_id=ingredient_id, location_id=location_id) }}" method="post">
+        <div class="form-group2">
+            <label for="ordered_quantity">Quantity to Order ({{ ingredient_details['unit'] }}):</label>
+            <input type="number" id="ordered_quantity" name="ordered_quantity" class="form-input" step="any" required>
+        </div>
+        <button type="submit" class="order-link2">Place Order</button>
+    </form>
+    <a href="{{ url_for('low_inventory_alerts', location_id=location_id) }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+</body>
+</html>

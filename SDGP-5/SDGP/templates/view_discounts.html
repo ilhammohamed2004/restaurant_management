@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Discounts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='discount.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <h1>Discounts</h1>
+        <div class="content-container">
+            <a href="{{ url_for('add_discount') }}" class="add-new">Add New Discount</a>
+        </div>
+        <table>
+            <tr>
+                <th>Discount Code</th>
+                <th>Description</th>
+                <th>Discount Percent</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+            {% for discount in discounts %}
+                <tr>
+                    <td>{{ discount.discount_code }}</td>
+                    <td>{{ discount.description }}</td>
+                    <td>{{ discount.discount_percent }}%</td>
+                    <td>{{ discount.start_date }}</td>
+                    <td>{{ discount.end_date }}</td>
+                    <td>
+                        <a href="{{ url_for('update_discount', discount_id=discount.discount_id) }}">Edit</a>
+                        <a href="{{ url_for('delete_discount', discount_id=discount.discount_id) }}" class="delete-btn" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('dashboard') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+</body>
+</html>

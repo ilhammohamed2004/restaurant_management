@@ -1,0 +1,317 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #e7f2f8;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+}
+
+#basketItems {
+    margin-bottom: 20px;
+}
+
+.basket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: box-shadow 0.3s;
+}
+
+.basket-item:hover {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-controls .action-button1,
+.action-button1{
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quantity-controls .action-button1:hover,
+.action-button1:hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.remove-item {
+    background-color: #ff4d4f;
+    margin-left: 10px; /* Maintain additional spacing for clarity */
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.remove-item:hover {
+    background-color: #ff6b6b;
+    transform: scale(1.05); /* Slightly increase size on hover */
+    box-shadow: 0 4px 8px rgba(255, 77, 79, 0.25); /* Subtle shadow for a floating effect */
+}
+
+.quantity-controls input[type="text"] {
+    width: 60px; /* Slightly larger width for better visibility */
+    padding: 8px;
+    border: 2px solid #ccc; /* Increased border size for better focus */
+    border-radius: 6px;
+    font-size: 1rem;
+    text-align: center;
+    background: white;
+    transition: border-color 0.2s ease;
+}
+
+.quantity-controls input[type="text"]:focus {
+    border-color: #3498db; /* Highlight input when focused */
+    outline: none;
+}
+
+
+#totalPrice {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #333;
+    background: #e1f5fe;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+button type[button]{
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    margin-top: 10px;
+}
+.action-button1{
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+
+}
+.special-button {
+    background-color: #86cffa;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+    margin: 0 auto;
+}
+
+.special-button:hover {
+    background-color: #5bc3f0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.special-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+/* General message styling */
+.message {
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: 1rem;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+/* Success message styling */
+.success-message {
+    background-color: #dff0d8; /* Light green background */
+    color: #3c763d; /* Dark green text */
+    border: 1px solid #d6e9c6; /* Soft green border */
+}
+
+.success-message:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Error message styling */
+.error-message {
+    background-color: #f2dede; /* Light red background */
+    color: #a94442; /* Dark red text */
+    border: 1px solid #ebccd1; /* Soft red border */
+}
+
+.error-message:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+
+@media only screen and (max-width: 768px) {
+    .special-button {
+        font-size: 0.9rem;
+        padding: 10px 16px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    .container {
+        padding: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Softer shadow for a subtle depth effect */
+    }
+
+    h2 {
+        font-size: 1.85rem; /* Optimal readability while considering tablet screen real estate */
+        margin-bottom: 25px; /* Increased spacing to add visual separation */
+    }
+
+    .basket-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+        margin-bottom: 15px; /* Increase space between items for clearer separation */
+        border-radius: 10px; /* Slightly rounded corners for a softer look */
+    }
+
+    .quantity-controls {
+
+        align-items: center;
+        padding: 10px;
+        margin-top: 20px; /* Add space above controls for visual clarity */
+    }
+
+    .quantity-controls .action-button1,
+    .action-button1,
+    .remove-item {
+        font-size: 1rem; /* Slightly larger font for easier readability */
+        padding: 12px 20px; /* Larger buttons for easier interaction */
+        margin: 20px 0; /* Add space around buttons to prevent accidental presses */
+    }
+
+    .quantity-controls input[type="text"] {
+        width: 70px; /* Larger input field for easier number viewing and touch interaction */
+        margin: 10px 0; /* Separate from buttons to avoid touch errors */
+    }
+
+    #totalPrice {
+        font-size: 1.5rem; /* Size that balances visibility and screen use */
+        padding: 15px; /* More padding for a pronounced appearance */
+        background: #e2effa; /* Subtle background color to highlight total price area */
+        margin-top: 30px; /* More space above the total price for clear separation */
+    }
+
+    .action-button1 {
+        font-size: 1.15rem;
+        padding: 15px 25px; /* Sufficient padding for comfortable touch */
+        margin-top: 20px; /* Space above the button for easier access */
+        width: auto; /* Auto width for button to fit content with padding */
+    }
+}
+
+
+/* Base styling for all flash messages */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(-20px);
+    opacity: 0;
+    animation: slideDownFadeIn 0.5s ease forwards;
+}
+
+/* Keyframes for animation */
+@keyframes slideDownFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success messages */
+.success {
+    background-color: #e9f6ec;
+    color: #2d7d46;
+    border-left: 5px solid #2d7d46;
+}
+
+/* Error messages */
+.error {
+    background-color: #fbeaea;
+    color: #d93025;
+    border-left: 5px solid #d93025;
+}
+
+/* Information messages */
+.info {
+    background-color: #e8f4fd;
+    color: #1077f7;
+    border-left: 5px solid #1077f7;
+}
+
+/* Close button (optional) */
+.flash-message .close {
+    cursor: pointer;
+    float: right;
+    font-size: 20px;
+    line-height: 15px;
+    padding: 10px;
+}
+
+.flash-message .close:hover {
+    color: #000;
+}

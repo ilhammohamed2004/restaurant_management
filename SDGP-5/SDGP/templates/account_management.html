@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+    <div class="dashboard-container">
+        <h2 class="dash-h2">Account Management</h2>
+        <a href="{{ url_for('add_user') }}" class="dashboard-link">Add New Account</a>
+        <a href="{{ url_for('manage_users') }}" class="dashboard-link">Manage Users</a>
+        <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

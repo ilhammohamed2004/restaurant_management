@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add User</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <h2>Create User Account</h2>
+        <form action="{{ url_for('add_user') }}" method="post">
+            <div class="form-group1">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" class="input1" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" class="input1" required>
+            </div>
+            <div class="form-group">
+                <label for="role">Role:</label>
+                <select id="role" name="role" class="select1" required onchange="showLocation(this.value)">
+                    <option value="">Select a role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Kitchen Staff">Kitchen Staff</option>
+                </select>            
+            </div>
+            <div class="form-group" id="location-group">
+                <label for="location_id">Branch:</label>
+                <select id="location_id" name="location_id" class="select1">
+                    {% for location in locations %}
+                    <option value="{{ location.location_id }}">{{ location.city }} - {{ location.address }}</option>
+                    {% endfor %}
+                </select>            
+            </div>
+            <button type="submit" class="button1">Add User</button>
+        </form>
+        <a href="{{ url_for('account_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    
+
+<script>
+    function showLocation(role) {
+        var display = role === 'Kitchen Staff' ? 'block' : 'none';
+        document.getElementById('location-group').style.display = display;
+    }
+    </script>
+    
+</body>
+</html>

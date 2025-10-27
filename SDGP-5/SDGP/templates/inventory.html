@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Levels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="body-inventory1"> 
+    <div class="inventory-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        {% endwith %}
+        {% if user_role == 'Admin' %}
+        <form action="{{ url_for('inventory') }}" method="post">
+            <label for="location_id" class="select-branch-label">Select Branch:</label>
+            <select name="location_id" id="location-select" onchange="this.form.submit()">
+                <option value="">Select a branch</option>
+                {% for location in locations %}
+                <option value="{{ location.location_id }}" {% if selected_location_id == location.location_id|string %}selected{% endif %}>
+                    {{ location.city }} - {{ location.address }}
+                </option>
+                {% endfor %}
+            </select>
+            
+        </form>
+        {% endif %}
+    
+        <h2 class="inventory-title">Inventory Levels</h2>
+        {% if message %}
+            <p>{{ message }}</p>
+        {% else %}
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Current Stock</th>
+                        <th>Unit</th>
+                        <th>Reorder Level</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ingredient in ingredients %}
+                    <tr>
+                        <td>{{ ingredient.name }}</td>
+                        <td>{{ ingredient.quantity_in_stock }}</td>
+                        <td>{{ ingredient.unit }}</td>
+                        <td>{{ ingredient.reorder_level }}</td>
+                        <td>
+                            <a href="{{ url_for('update_stock', ingredient_id=ingredient['ingredient_id'], location_id=selected_location_id) }}" class="edit-link">Update Stock</a>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+        <a href="{{ url_for('inventory_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    
+</body>
+</html>

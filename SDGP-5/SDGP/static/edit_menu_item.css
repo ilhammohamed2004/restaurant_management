@@ -1,0 +1,167 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px; /* Adjusted to ensure the form fits well on various screen sizes */
+    background: #fff;
+    padding: 25px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-gap: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #6a11cb;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #333;
+    box-sizing: border-box; /* Ensures padding and border are included in the width */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106, 17, 203, 0.1);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px 20px;
+    background-image: linear-gradient(45deg, #007bff, #6610f2);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #003d82;
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+
+.form-group {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-sizing: border-box; /* Ensures the padding does not affect the overall width */
+}
+.back-button {
+    display: inline-block;
+    background-color: #4C5F6B;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 10px; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: 40px;
+}
+
+.back-button:hover {
+    background-color: #394D59;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.back-button i { 
+    margin-right: 5px;
+}
+/* Base styling for all flash messages */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(-20px);
+    opacity: 0;
+    animation: slideDownFadeIn 0.5s ease forwards;
+}
+
+/* Keyframes for animation */
+@keyframes slideDownFadeIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success messages */
+.success {
+    background-color: #e9f6ec;
+    color: #2d7d46;
+    border-left: 5px solid #2d7d46;
+}
+
+/* Error messages */
+.error {
+    background-color: #fbeaea;
+    color: #d93025;
+    border-left: 5px solid #d93025;
+}
+
+/* Information messages */
+.info {
+    background-color: #e8f4fd;
+    color: #1077f7;
+    border-left: 5px solid #1077f7;
+}
+
+/* Close button (optional) */
+.flash-message .close {
+    cursor: pointer;
+    float: right;
+    font-size: 20px;
+    line-height: 15px;
+    padding: 10px;
+}
+
+.flash-message .close:hover {
+    color: #000;
+}

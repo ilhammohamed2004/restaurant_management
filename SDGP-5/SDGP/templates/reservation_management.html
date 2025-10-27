@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+    <div class="dashboard-container">
+        <h2 class="dash-h2">Table Reservation Management</h2>
+        
+        <a href="{{ url_for('manage_reservations') }}" class="dashboard-link">Manage Reservations</a>
+        <a href="{{ url_for('make_reservation') }}" class="dashboard-link">Make Reservation</a>
+        <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

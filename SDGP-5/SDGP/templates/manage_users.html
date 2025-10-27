@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        function toggleLocationDropdown(roleSelect, userId) {
+            const locationSelect = document.querySelector('#location-select-' + userId);
+            
+            if (roleSelect.value === 'Kitchen Staff') {
+                locationSelect.classList.remove('hidden');
+                locationSelect.classList.add('visible');
+            } else {
+                locationSelect.classList.remove('visible');
+                locationSelect.classList.add('hidden');
+                locationSelect.value = ''; 
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <h2 class="heading">User Management</h2>
+        <table class="m-table">
+            <thead class="table-head">
+                <tr class="table-row">
+                    <th class="table-header">Username</th>
+                    <th class="table-header">New Password</th>
+                    <th class="table-header">Role</th>
+                    <th class="table-header">Location</th>
+                    <th class="table-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="table-body">
+                {% for user in users %}
+                <tr class="table-row">
+                    <form action="{{ url_for('update_user', user_id=user.user_id) }}" method="post" class="form">
+                        <td class="table-data">
+                            <input type="text" name="username" value="{{ user.username }}" required class="input">
+                        </td>
+
+                        <td class="table-data">
+                            <input type="password" name="new_password" class="input">
+                        </td>
+                        <td class="table-data">
+                            <select name="role" onchange="toggleLocationDropdown(this, '{{ user.user_id }}')" class="select">
+                                <option value="Admin" {{ 'selected' if user.role == 'Admin' else '' }}>Admin</option>
+                                <option value="Kitchen Staff" {{ 'selected' if user.role == 'Kitchen Staff' else '' }}>Kitchen Staff</option>
+                            </select>
+                        </td>
+                        <td class="table-data">
+                            <select name="location_id" id="location-select-{{ user.user_id }}" class="{{ 'select visible' if user.role == 'Kitchen Staff' else 'select hidden' }}">
+                                <option value="">Select Location</option>
+                                {% for location in locations %}
+                                <option value="{{ location.location_id }}" {{ 'selected' if location.location_id == user.location_id else '' }}>{{ location.city }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td class="table-data">
+                            <button type="submit" name="action" value="update" class="button m-update-button">Update</button>
+                            <button type="submit" name="action" value="delete" formaction="{{ url_for('delete_user', user_id=user.user_id) }}" onclick="return confirm('Are you sure?');" class="button delete-button">Delete</button>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('account_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.querySelectorAll('select[name="role"]').forEach(roleSelect => {
+                const userId = roleSelect.getAttribute('onchange').match(/\d+/)[0]; 
+                toggleLocationDropdown(roleSelect, userId);
+            });
+        };
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+<div class="dashboard-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <h2 class="dash-h2">Welcome to the Dashboard, {{ session['username'] }}</h2>
+    
+
+    {% if session['role'] == 'Admin' %}
+    <p class="dash-p"><a href="{{ url_for('account_management') }}" class="dashboard-link">Account Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('view_discounts') }}" class="dashboard-link">Discount Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('orders_management') }}" class="dashboard-link">Order Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('inventory_management') }}" class="dashboard-link">Inventory Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('choose_report') }}"  class="dashboard-link">Generate Report</a></p><p class="dash-p"></p>
+    <p class="dash-p"><a href="{{ url_for('reservation_management') }}" class="dashboard-link">Reservation Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('menu_management') }}" class="dashboard-link">Menu Management</a></p>
+    {% elif session['role'] == 'Restaurant Manager' %}
+    <p class="dash-p"><a href="{{ url_for('account_management') }}" class="dashboard-link">Account Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('choose_report') }}"  class="dashboard-link">Generate Report</a></p><p class="dash-p">
+    <a href="{{ url_for('view_discounts') }}" class="dashboard-link">Discount Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('orders_management') }}" class="dashboard-link">Order Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('inventory_management') }}" class="dashboard-link">Inventory Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('view_discounts') }}" class="dashboard-link">Discount Management</a></p>
+    {% elif session['role'] == 'HR Director' %}
+    <p class="dash-p"><a href="{{ url_for('menu_management') }}" class="dashboard-link">Menu Management</a></p>
+    <p class="dash-p"><a href="{{ url_for('view_discounts') }}" class="dashboard-link">Discount Management</a></p>
+    {% elif session['role'] == 'Kitchen Staff' %}
+        <p class="dash-p"><a href="{{ url_for('orders_management') }}" class="dashboard-link">Order Management</a></p>
+        <p class="dash-p"><a href="{{ url_for('reservation_management') }}" class="dashboard-link">Reservation Management</a></p>
+    {% endif %}
+    
+    <p><a href="{{ url_for('logout') }}" class="dashboard-link">Logout</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Low Inventory Alerts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="inv-body">
+<div class="inv-content-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <h2 class="inv-h2">Low Inventory Alerts</h2>
+    {% if user_role == 'Admin' %}
+    <form action="{{ url_for('low_inventory_alerts') }}" method="post">
+        <label for="location_id">Select Branch:</label>
+        <select name="location_id" id="location-select" onchange="this.form.submit()">
+            <option value="">Select a branch</option>
+            {% for location in locations %}
+            <option value="{{ location.location_id }}" {{ 'selected' if location.location_id|string == selected_location_id else '' }}>{{ location.city }} - {{ location.address }}</option>
+
+            {% endfor %}
+        </select>
+    </form>
+    {% if not selected_location_id %}
+        <p>Please select a branch to view its low inventory alerts.</p>
+    {% endif %}
+    {% endif %}
+    {% if low_inventory_items %}
+    <table class="low-table">
+        <thead>
+            <tr class="low-tr">
+                <th class="low-th">Ingredient</th>
+                <th class="low-th">Current Stock</th>
+                <th class="low-th">Reorder Level</th>
+                <th class="low-th">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in low_inventory_items %}
+            <tr>
+                <td class="low-td">{{ item['name'] }}</td>
+                <td class="low-td">{{ item['quantity_in_stock'] }} {{ item['unit'] }}</td>
+                <td class="low-td">{{ item['reorder_level'] }} {{ item['unit'] }}</td>
+                <td class="low-td">
+                    <a href="{{ url_for('order_ingredient', ingredient_id=item['ingredient_id'], location_id=selected_location_id) }}" class="order-link">Order More</a>
+                </td>
+            </tr>
+            {% endfor %}
+            
+        </tbody>
+    </table>
+    {% else %}
+        {% if selected_location_id %}
+            <p>No low inventory items at the moment for the selected branch.</p>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url_for('inventory_management') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+</body>
+</html>

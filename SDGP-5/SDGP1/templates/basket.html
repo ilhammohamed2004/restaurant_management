@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Basket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basket.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div id="flash-messages">
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        <div id="locationId" data-location-id="{{ session.get('location_id') }}" style="display: none;"></div>
+        <h2>Your Basket</h2>
+        <div id="basketItems">
+            <!-- Basket items will be populated here -->
+        </div>
+        <button type="button" id="backToAddItems" class="special-button" onclick="window.location.href='/menu?location_id=' + document.getElementById('locationId').getAttribute('data-location-id')">Add Items</button>
+        <p id="totalPrice">Total Price: £0</p>
+        
+
+
+        <button type="button" class="action-button1" onclick="updateBasketAndProceed()">Proceed to Checkout</button>
+
+        
+
+    </div>
+
+    <script>
+        function updateBasketView() {
+            const basketItems = JSON.parse(sessionStorage.getItem('basket') || '[]');
+            const basketDiv = document.getElementById('basketItems');
+            let total = 0;
+
+            basketDiv.innerHTML = ''; // Clear current basket items
+
+            if (basketItems.length === 0) {
+                basketDiv.innerHTML = '<p>Your basket is empty.</p>';
+                document.getElementById('backToAddItems').style.display = 'block'; // Show the "Add Items" button
+            } else {
+                basketItems.forEach((item) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'basket-item';
+                    itemElement.innerHTML = `
+                        <span>${item.name} ${item.size !== 'N/A' ? `(Size: ${item.size})` : ''} - £${item.price}</span>
+                        <div class="quantity-controls">
+                            <button class="action-button1" onclick="decreaseQuantity('${item.item_id}', '${item.size}')">-</button>
+                            <input type="text" id="quantity-${item.item_id}" value="${item.quantity}" readonly>
+                            <button class="action-button1" onclick="increaseQuantity('${item.item_id}', '${item.size}')">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem('${item.item_id}', '${item.size}')">Remove</button>
+                    `;
+                    basketDiv.appendChild(itemElement);
+                    total += item.quantity * item.price;
+                });
+
+                document.getElementById('totalPrice').textContent = `Total Price: £${total.toFixed(2)}`;
+                document.getElementById('backToAddItems').style.display = 'none'; // Hide the "Add Items" button
+            }
+        
+}
+
+
+
+
+function increaseQuantity(itemId, size) {
+    // Function to increase the quantity of an item
+    const basket = JSON.parse(sessionStorage.getItem('basket'));
+    const item = basket.find(item => item.item_id === itemId && item.size === size);
+    if (item) {
+        item.quantity++;
+        sessionStorage.setItem('basket', JSON.stringify(basket));
+        updateBasketView();
+    }
+}
+
+function decreaseQuantity(itemId, size) {
+    // Function to decrease the quantity of an item
+    const basket = JSON.parse(sessionStorage.getItem('basket'));
+    const item = basket.find(item => item.item_id === itemId && item.size === size);
+    if (item && item.quantity > 1) {
+        item.quantity--;
+        sessionStorage.setItem('basket', JSON.stringify(basket));
+        updateBasketView();
+    }
+}
+
+
+
+        function removeItem(item_id, size) {
+            let basket = JSON.parse(sessionStorage.getItem('basket') || '[]');
+            console.log('Removing item with ID and size:', item_id, size);
+
+            // Filter the basket to keep only items that don't match both the item_id and size
+            const newBasket = basket.filter(item => !(item.item_id.toString() === item_id.toString() && item.size === size));
+
+            console.log('Updated basket:', newBasket);
+            sessionStorage.setItem('basket', JSON.stringify(newBasket));
+            updateBasketView(); // Refresh the basket display
+        }
+
+        function updateBasketAndProceed() {
+    const basket = JSON.parse(sessionStorage.getItem('basket') || '[]');
+
+    if (basket.length === 0) {
+        alert('Your basket is empty!');
+        return;
+    }
+
+    // Send the basket data to the server
+    fetch('/update_basket', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ basket: basket })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            // Now that the server knows about the basket, proceed to checkout
+            window.location.href = '/checkout';
+        } else {
+            alert('There was an error updating your basket. Please try again.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while updating the basket.');
+    });
+}
+
+
+document.addEventListener('DOMContentLoaded', function() {
+            // Additional JavaScript code
+            updateAddItemsButtonHref();
+        });
+
+        function updateAddItemsButtonHref() {
+            var locationId = document.getElementById('locationId').getAttribute('data-location-id');
+            if(locationId) {
+                document.getElementById('backToAddItems').onclick = function() {
+                    window.location.href = '/categories?location_id=' + locationId;
+                };
+            }
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', updateBasketView);
+    </script>
+</body>
+</html>

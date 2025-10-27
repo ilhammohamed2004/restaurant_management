@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+<div class="dashboard-container">
+    <h2 class="dash-h2">Order Management</h2>
+    <a href="{{ url_for('view_orders') }}" class="dashboard-link">View Orders</a>
+
+    {% if session['role'] == 'Kitchen Staff' %}
+        <a href="{{ url_for('kitchen_dashboard') }}" class="dashboard-link">Kitchen Dashboard</a>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="dashboard-link">Back to Dashboard</a>
+</div>
+</body>
+</html>
+

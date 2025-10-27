@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Menu Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='edit_menu_item.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        <h1>Edit Menu Item</h1>
+        <form action="" method="post" class="edit-form">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" value="{{ item['name'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description" value="{{ item['description'] }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="category_name">Category:</label>
+                <select id="category_name" name="category_name" onchange="togglePriceFields(this.options[this.selectedIndex].text)">
+                    {% for category in categories %}
+                    <option value="{{ category.id }}" 
+                        {% if request.form['category_name']|string == category.id|string %}
+                            selected
+                        {% elif item['category_name'] == category.name and not request.form['category_name'] %}
+                            selected
+                        {% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+                
+            </div>
+
+            <div id="generic_price_group" class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" id="price" name="price" value="{{ item['price'] or '' }}" step="0.01">
+            </div>
+
+            <div id="size_specific_prices_group" class="form-group">
+                <label for="small_price">Small Size Price:</label>
+                <input type="number" id="small_price" name="small_price" value="{{ item['small_price'] or '' }}" step="0.01">
+                <label for="medium_price">Medium Size Price:</label>
+                <input type="number" id="medium_price" name="medium_price" value="{{ item['medium_price'] or '' }}" step="0.01">
+                <label for="large_price">Large Size Price:</label>
+                <input type="number" id="large_price" name="large_price" value="{{ item['large_price'] or '' }}" step="0.01">
+            </div>
+
+            <button type="submit" class="submit-btn">Update Item</button>
+        </form>
+        <a href="{{ url_for('manage_menu_items') }}" class="back-button"><i class="fas fa-arrow-left"></i> Back to Menu Items</a>
+    </div>
+
+    <script>
+        function togglePriceFields(category) {
+            var genericPriceGroup = document.getElementById('generic_price_group');
+            var sizeSpecificPricesGroup = document.getElementById('size_specific_prices_group');
+
+            if (category === 'Pizza') {
+                genericPriceGroup.style.display = 'none';
+                sizeSpecificPricesGroup.style.display = 'block';
+            } else {
+                genericPriceGroup.style.display = 'block';
+                sizeSpecificPricesGroup.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var categorySelect = document.getElementById('category_name');
+            var selectedCategory = categorySelect.options[categorySelect.selectedIndex].text;
+            togglePriceFields(selectedCategory);
+        });
+    </script>
+</body>
+</html>
